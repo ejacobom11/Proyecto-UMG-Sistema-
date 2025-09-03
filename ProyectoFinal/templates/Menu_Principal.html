@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recicladora S.A - Menú Principal</title>
+
+  <!-- CSS del menú principal -->
+  <link rel="stylesheet" href="/static/Menu_Principal.css">
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="contenedor">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <h2>Recicladora<br>S.A</h2>
+      <ul>
+        <li>
+          <a href="{{ url_for('inventarios_perfileria') }}">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>Inventarios-Perfilería</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('transportes') }}">
+            <i class="fa-solid fa-truck"></i>
+            <span>Transportes</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('tesoreria') }}">
+            <i class="fa-solid fa-piggy-bank"></i>
+            <span>Tesorería</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('mantenimiento_usuarios') }}">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Mantenimiento</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('logout') }}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Salir</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="contenido">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="btn-menu" id="btnMenu" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button>
+
+        <div class="hora-actual">
+          <span class="ico-reloj">🕒</span>
+          <span id="fecha-hora"></span>
+        </div>
+
+        <!-- Chip usuario (estilo igual a Mantenimiento) -->
+        <div class="usuario">
+          <i class="fa-solid fa-user"></i>
+          {{ session['usuario'] }}
+        </div>
+      </header>
+
+      {% if mensaje_error %}
+      <div class="mensaje-error">
+        {{ mensaje_error }}
+      </div>
+      {% endif %}
+
+      <section class="modulos">
+        <div class="modulo">
+          <img src="/static/img/Inventario.png" alt="Inventario">
+          <h3>Inventarios - Perfilería</h3>
+          <a href="{{ url_for('inventarios_perfileria') }}">
+            <button>Ir al panel</button>
+          </a>
+        </div>
+
+        <div class="modulo">
+          <img src="/static/img/Trasporte.png" alt="Transporte">
+          <h3>Departamento de Transportes - Mantenimiento Vehículos</h3>
+          <a href="{{ url_for('transportes') }}">
+            <button>Ir al panel</button>
+          </a>
+        </div>
+
+        <div class="modulo">
+          <img src="/static/img/Tesoreria.png" alt="Tesorería">
+          <h3>Tesorería</h3>
+          <a href="{{ url_for('tesoreria') }}">
+            <button>Ver servicio</button>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS: hora + toggle sidebar -->
+  <script>
+    function actualizarFechaHora() {
+      const fechaHora = new Date();
+      const opciones = {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: true
+      };
+      document.getElementById('fecha-hora').textContent = fechaHora.toLocaleString('es-ES', opciones);
+    }
+    actualizarFechaHora();
+    setInterval(actualizarFechaHora, 1000);
+
+    const btn = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+
+    btn.addEventListener('click', () => {
+      const abierto = sidebar.classList.toggle('open');
+      btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      document.body.classList.toggle('no-scroll', abierto);
+    });
+
+    // Cierra el sidebar al tocar un enlace (móvil)
+    sidebar.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>

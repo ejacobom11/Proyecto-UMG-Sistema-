@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reporte de Usuarios - Recicladora S.A.</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/Reportes-Usuarios.css"/>
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="btn-menu" id="btnMenu"><i class="fa-solid fa-bars"></i></button>
+    <div class="topbar-title">Reporte General de Usuarios</div>
+    <div class="usuario">
+      <i class="fa-solid fa-user"></i>
+      <span>Admin</span>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="contenedor">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <h2><i class="fa-solid fa-users"></i> Reporte  Usuarios</h2>
+      <ul>
+    <li><a href="{{ url_for('estadisticas_usuarios') }}"><i class="fa-solid fa-chart-column"></i> Estadísticas</a></li>
+    <li><a href="{{ url_for('mantenimiento_roles') }}"><i class="fa-solid fa-id-badge"></i> Roles</a></li>
+    <li><a href="{{ url_for('mantenimiento_estados') }}"><i class="fa-solid fa-toggle-on"></i> Estados</a></li>
+    <li><a href="{{ url_for('mantenimiento_usuarios') }}"><i class="fa-solid fa-arrow-left"></i> Volver al Menú</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+      <!-- Tarjetas estadísticas -->
+      <div class="grid-cards">
+        <div class="tarjeta">
+          <div class="t-icon"><i class="fa-solid fa-users"></i></div>
+          <h3>Total Usuarios</h3>
+          <p>{{ reporte_usuarios|length }}</p>
+        </div>
+        <div class="tarjeta">
+          <div class="t-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <h3>Activos</h3>
+          <p>{{ reporte_usuarios|selectattr("estado","equalto","Activo")|list|length }}</p>
+        </div>
+        <div class="tarjeta">
+          <div class="t-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+          <h3>Inactivos</h3>
+          <p>{{ reporte_usuarios|selectattr("estado","equalto","Inactivo")|list|length }}</p>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <section class="filtros-wrapper">
+        <h2><i class="fa-solid fa-filter"></i> Filtros</h2>
+        <form method="get" class="filtros-form">
+          <input type="text" name="nombre" placeholder="Buscar por nombre..." value="{{ request.args.get('nombre','') }}">
+          <select name="estado">
+            <option value="">-- Estado --</option>
+            <option value="Activo" {% if request.args.get('estado')=='Activo' %}selected{% endif %}>Activo</option>
+            <option value="Inactivo" {% if request.args.get('estado')=='Inactivo' %}selected{% endif %}>Inactivo</option>
+          </select>
+          <select name="rol">
+            <option value="">-- Rol --</option>
+            {% for r in roles %}
+              <option value="{{r.nombre_rol}}" {% if request.args.get('rol')==r.nombre_rol %}selected{% endif %}>{{r.nombre_rol}}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+          <a href="/Reportes/Usuarios" class="btn btn-danger"><i class="fa-solid fa-eraser"></i> Limpiar</a>
+        </form>
+      </section>
+
+      <!-- Tabla -->
+      <section class="tabla-wrapper">
+        <div class="tabla-header">
+          <h2><i class="fa-solid fa-chart-line"></i> Reporte General</h2>
+          <div class="export-buttons">
+            <a href="/Reportes/Usuarios/export/excel" class="btn"><i class="fa-solid fa-file-excel"></i> Excel</a>
+            <a href="/Reportes/Usuarios/export/pdf" class="btn btn-danger"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          </div>
+        </div>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Usuario</th>
+                <th>Nombre</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Total Sesiones</th>
+                <th>Primera Sesión</th>
+                <th>Última Sesión</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in reporte_usuarios %}
+              <tr>
+                <td>{{ u.id_usuario }}</td>
+                <td>{{ u.usuario }}</td>
+                <td>{{ u.nombre_rol }}</td>
+                <td>{{ u.estado }}</td>
+                <td>{{ u.sesiones_totales }}</td>
+                <td>{{ u.primera_sesion or '-' }}</td>
+                <td>{{ u.ultima_sesion or '-' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="7" class="no-data">No hay registros</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scrim para móvil -->
+  <div class="scrim" id="scrim"></div>
+
+  <!-- JS -->
+  <script>
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    const scrim = document.getElementById('scrim');
+    btnMenu.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      scrim.classList.toggle('show');
+    });
+    scrim.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      scrim.classList.remove('show');
+    });
+  </script>
+</body>
+</html>

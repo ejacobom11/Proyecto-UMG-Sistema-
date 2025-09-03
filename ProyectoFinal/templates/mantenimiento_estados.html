@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mantenimiento de Estados - Recicladora S.A.</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='Mantenimiento-Estados.css') }}"/>
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="btn-menu" id="btnMenu"><i class="fa-solid fa-bars"></i></button>
+    <div class="topbar-title">Mantenimiento de Estados</div>
+    <div class="usuario">
+      <i class="fa-solid fa-user"></i>
+      <span>Admin</span>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="contenedor">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <h2><i class="fa-solid fa-toggle-on"></i> Estados</h2>
+      <ul>
+        <li><a href="{{ url_for('mantenimiento_roles') }}"><i class="fa-solid fa-id-badge"></i> Roles</a></li>
+         <li><a href="{{ url_for('estadisticas_usuarios') }}"><i class="fa-solid fa-chart-column"></i> Estadísticas</a></li>
+         <li><a href="{{ url_for('reportes_usuarios') }}"><i class="fa-solid fa-table"></i> Reporte General</a></li>
+
+        <li><a href="{{ url_for('mantenimiento_usuarios') }}"><i class="fa-solid fa-arrow-left"></i> Volver al Menú</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+      <h2 class="titulo-seccion"><i class="fa-solid fa-toggle-on"></i> Estados de Usuario</h2>
+
+      <!-- Botón agregar -->
+      <button class="btn" id="btnNuevoEstado"><i class="fa-solid fa-plus"></i> Agregar Estado</button>
+
+      <!-- Formulario oculto -->
+      <form id="formNuevoEstado" class="form-estado" method="POST" action="{{ url_for('crear_estado') }}">
+        <input type="text" name="nombre_estado" placeholder="Nombre del estado..." required>
+        <button type="submit" class="btn"><i class="fa-solid fa-save"></i> Guardar</button>
+        <button type="button" class="btn btn-danger" id="btnCancelar"><i class="fa-solid fa-xmark"></i> Cancelar</button>
+      </form>
+
+      <!-- Tabla de estados -->
+      <section class="tabla-wrapper">
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for e in estados %}
+              <tr data-id="{{ e.id_estado }}">
+                <td>{{ e.id_estado }}</td>
+                <td class="nombre-estado">{{ e.nombre_estado }}</td>
+                <td>
+                  <!-- Botón editar -->
+                  <button type="button" class="btn-accion editar"><i class="fa-solid fa-pen"></i></button>
+
+                  <!-- Botón eliminar -->
+                  <form method="POST" action="{{ url_for('eliminar_estado', id_estado=e.id_estado) }}" style="display:inline;">
+                    <button type="submit" class="btn-accion borrar"><i class="fa-solid fa-trash"></i></button>
+                  </form>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="3" class="no-data">No hay estados registrados</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Toggle formulario nuevo estado
+    const btnNuevo = document.getElementById("btnNuevoEstado");
+    const form = document.getElementById("formNuevoEstado");
+    const btnCancelar = document.getElementById("btnCancelar");
+
+    btnNuevo.addEventListener("click", () => {
+      form.style.display = "flex";
+      btnNuevo.style.display = "none";
+    });
+
+    btnCancelar.addEventListener("click", () => {
+      form.style.display = "none";
+      btnNuevo.style.display = "inline-flex";
+    });
+
+    // Edición inline
+    document.querySelectorAll(".editar").forEach(btn => {
+      btn.addEventListener("click", function() {
+        const fila = this.closest("tr");
+        const idEstado = fila.dataset.id;
+        const celdaNombre = fila.querySelector(".nombre-estado");
+        const valorActual = celdaNombre.textContent.trim();
+
+        // Reemplazar contenido con formulario inline
+        celdaNombre.innerHTML = `
+          <form method="POST" action="/estados/editar/${idEstado}" class="form-inline">
+            <input type="text" name="nombre_estado" value="${valorActual}" required>
+            <button type="submit" class="btn-accion guardar"><i class="fa-solid fa-save"></i></button>
+            <button type="button" class="btn-accion cancelar"><i class="fa-solid fa-xmark"></i></button>
+          </form>
+        `;
+
+        // Cancelar edición → volver al valor anterior
+        celdaNombre.querySelector(".cancelar").addEventListener("click", () => {
+          celdaNombre.textContent = valorActual;
+        });
+      });
+    });
+
+    // Toggle sidebar
+    const btnMenu = document.getElementById("btnMenu");
+    const sidebar = document.getElementById("sidebar");
+    btnMenu.addEventListener("click", () => sidebar.classList.toggle("open"));
+  </script>
+</body>
+</html>

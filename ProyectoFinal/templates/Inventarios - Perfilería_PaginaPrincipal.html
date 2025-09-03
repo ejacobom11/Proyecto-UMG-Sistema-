@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inicio - Recicladora S.A.</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/Inventarios - Perfilería_PaginaPrincipal.css" />
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <div class="contenedor">
+
+  <!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <i class="fa-solid fa-boxes-stacked"></i>
+    <span>Inventarios - Perfilería</span>
+  </div>
+  <nav>
+    <ul>
+      <li>
+  <a href="{{ url_for('menu_inventario_producto') }}">
+    <i class="fa-solid fa-box-open"></i>
+    <span>Productos / Inventario</span>
+  </a>
+</li>
+
+      <li>
+        <a href="compras.html">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span>Registrar Compra</span>
+        </a>
+      </li>
+      <li>
+        <a href="ventas.html">
+          <i class="fa-solid fa-right-left"></i>
+          <span>Registrar Venta</span>
+        </a>
+      </li>
+      <li>
+        <a href="movimientos.html">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Movimientos</span>
+        </a>
+      </li>
+      <li>
+        <a href="mantenimiento.html">
+          <i class="fa-solid fa-gears"></i>
+          <span>Generador de Mantenimiento</span>
+        </a>
+      </li>
+      <li>
+        <a href="reportes.html">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Reportes</span>
+        </a>
+      </li>
+
+      <!-- 🔙 NUEVO: Botón Regresar -->
+      <li>
+       <a href="{{ url_for('menu_principal') }}">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Volver al Menú</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+
+
+    <!-- CONTENIDO -->
+    <div class="contenido">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <button class="btn-menu" id="btnMenu" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div>Gestión de Materiales</div>
+
+        <div class="hora-actual">
+          <span class="ico-reloj">🕒</span>
+          <span id="hora">00:00:00</span>
+        </div>
+
+        <!-- Usuario EXACTO como tu ejemplo -->
+        <div class="usuario" title="Admin conectado">
+          <i class="fa-solid fa-user"></i>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <!-- MÓDULOS -->
+      <main>
+        <section class="modulos">
+
+          <article class="modulo">
+            <i class="fa-solid fa-box-open fa-2x" style="color:#157f4a"></i>
+            <h3>Productos / Inventario</h3>
+            <p>Gestiona materiales: crear, editar, eliminar y ver kilos disponibles.</p>
+            <button onclick="location.href='{{ url_for('menu_inventario_producto') }}'">Administrar</button>
+          </article>
+
+          <article class="modulo">
+            <i class="fa-solid fa-circle-plus fa-2x" style="color:#157f4a"></i>
+            <h3>Registrar Compra</h3>
+            <p>Ingresar material comprado. Aumenta inventario automáticamente.</p>
+            <button onclick="location.href='compras.html'">Registrar</button>
+          </article>
+
+          <article class="modulo">
+            <i class="fa-solid fa-right-left fa-2x" style="color:#157f4a"></i>
+            <h3>Registrar Venta</h3>
+            <p>Registrar venta por peso. Resta del inventario y valida stock.</p>
+            <button onclick="location.href='ventas.html'">Registrar</button>
+          </article>
+
+          <article class="modulo">
+            <i class="fa-solid fa-clock-rotate-left fa-2x" style="color:#157f4a"></i>
+            <h3>Historial de Movimientos</h3>
+            <p>Consulta compras y ventas por fecha y usuario.</p>
+            <button onclick="location.href='movimientos.html'">Ver Historial</button>
+          </article>
+
+          <article class="modulo">
+            <i class="fa-solid fa-gears fa-2x" style="color:#157f4a"></i>
+            <h3>Generador de Mantenimiento</h3>
+            <p>Catálogos base: materiales, unidades, proveedores, estados y más.</p>
+            <button onclick="location.href='mantenimiento.html'">Gestionar</button>
+          </article>
+
+          <!-- NUEVO: Reportes -->
+          <article class="modulo">
+            <i class="fa-solid fa-chart-line fa-2x" style="color:#157f4a"></i>
+            <h3>Reportes</h3>
+            <p>Gastos por material, consumo, márgenes y salidas por periodo.</p>
+            <button onclick="location.href='reportes.html'">Ver Reportes</button>
+          </article>
+
+        </section>
+
+        
+      </main>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Hora en vivo
+    function actualizarHora() {
+      const ahora = new Date();
+      const horaFormateada = ahora.toLocaleTimeString('es-ES', {
+        hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      document.getElementById('hora').textContent = horaFormateada;
+    }
+    actualizarHora();
+    setInterval(actualizarHora, 1000);
+
+    // Menú responsive (abre/cierra sidebar)
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    btnMenu.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      document.body.classList.toggle('no-scroll');
+    });
+    // Cerrar con ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        sidebar.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      }
+    });
+    // Cerrar si clic fuera en móvil
+    document.addEventListener('click', (e) => {
+      if (sidebar.classList.contains('open') &&
+          !sidebar.contains(e.target) &&
+          !btnMenu.contains(e.target)) {
+        sidebar.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      }
+    });
+  </script>
+</body>
+</html>

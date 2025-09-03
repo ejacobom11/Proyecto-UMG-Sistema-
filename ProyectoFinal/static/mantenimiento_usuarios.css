@@ -1,0 +1,371 @@
+/* =========================
+   Mantenimiento – CSS completo
+   Topbar fija + sidebar off-canvas móvil
+   ========================= */
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+:root{
+  --g1:#157f4a;
+  --g2:#199d5c;
+  --g3:#0f5a35;
+  --bg:#f4f5f6;
+  --card:#ffffff;
+  --text:#223;
+  --muted:#61656f;
+  --shadow: 0 10px 30px rgba(16, 93, 58, .12);
+  --shadow-sm: 0 6px 18px rgba(16, 93, 58, .10);
+
+  --topbar-h-desktop: 64px;
+  --topbar-h-mobile: 56px;
+}
+
+html, body { height:100%; margin:0; padding:0; background: var(--bg); }
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+body.no-scroll{ overflow:hidden; }
+
+/* ===== Topbar (fija) ===== */
+.topbar{
+  background: linear-gradient(to right, var(--g1), var(--g2));
+  color:#fff;
+  padding:14px 22px;
+  display:flex; gap:16px;
+  justify-content:space-between; align-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+
+  position: fixed; top:0; left:0; width:100%;
+  height: var(--topbar-h-desktop);
+  z-index: 3000;
+
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+.topbar-title{ font-weight:700; letter-spacing:.2px; }
+.hora-actual{
+  display:flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.15);
+  padding:6px 12px; border-radius:999px; font-weight:600;
+}
+.btn-menu{
+  display:none;
+  background:#fff; color:var(--g1);
+  border:0; border-radius:10px; font-size:18px; font-weight:700;
+  padding:8px 12px; box-shadow:0 2px 6px rgba(0,0,0,.1);
+  cursor:pointer;
+}
+
+/* Chip usuario */
+.usuario{
+  display:flex; align-items:center; gap:6px;
+  background:#fff; color:#2d3748;
+  padding:6px 12px; border-radius:25px; font-weight:600; font-size:14px;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  transition:transform .2s ease, box-shadow .2s ease;
+  position: relative;
+}
+.usuario:hover{ transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.15); }
+.usuario i{
+  width:26px; height:26px; display:flex; align-items:center; justify-content:center;
+  border-radius:50%; background:linear-gradient(135deg, #4c51bf, #6b46c1);
+  color:#fff; font-size:14px; position:relative;
+}
+.usuario i::after{
+  content:""; position:absolute; bottom:-1px; right:-1px;
+  width:8px; height:8px; background:#22c55e; border:2px solid #fff; border-radius:50%;
+}
+
+/* ===== Layout ===== */
+.layout{
+  display:flex;
+  flex:1;
+  min-height:0;
+  padding-top: var(--topbar-h-desktop); /* hueco para la topbar fija */
+}
+
+/* ===== Sidebar (desktop fijo) ===== */
+@keyframes slideInBrand { from{opacity:0; transform:translateX(-14px);} to{opacity:1; transform:none;} }
+
+.sidebar{
+  width:240px;
+  background: linear-gradient(to bottom, var(--g1), var(--g2));
+  color:#fff;
+  padding:20px;
+  position: sticky;
+  top: var(--topbar-h-desktop);
+  min-height:100vh;
+  box-shadow: 2px 0 10px rgba(0,0,0,.06),
+              inset 0 -1px 0 rgba(0,0,0,.04);
+  border-radius: 0;
+}
+.brand{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  font-size:18px; font-weight:800; margin:6px 0 18px;
+  opacity:0; animation:slideInBrand .7s ease .15s forwards;
+}
+.brand i{ font-size:20px; }
+.sidebar nav ul{ list-style:none; margin:0; padding:0; }
+.sidebar nav li{ margin:12px 0; }
+.sidebar nav a{
+  display:flex; align-items:center; gap:10px;
+  padding:12px 14px;
+  background:#1f774b;
+  color:#fff; text-decoration:none;
+  border-radius:10px;
+  transition: background .25s ease, transform .2s ease, color .25s ease;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.sidebar nav a i{
+  width:20px; text-align:center;
+  transition: transform .25s ease, color .25s ease;
+}
+.sidebar nav a:hover{ background:var(--g2); transform:translateX(5px); }
+.sidebar nav a:hover i{ transform:rotate(-8deg) scale(1.12); color:#ffe08a; }
+.sidebar li.active a{
+  background:var(--g3);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+}
+
+/* ===== Scrim para móvil (invisible por defecto) ===== */
+.scrim{ display:none; }
+
+/* ===== Contenido ===== */
+.contenido{ flex:1; padding:28px; }
+.contenido > *:first-child{ margin-top:0 !important; }
+
+/* ===== Tarjetas ===== */
+.grid-cards{ display:grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap:26px; }
+.tarjeta{
+  background:var(--card);
+  border-radius:18px;
+  padding:26px 24px 22px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  border:1px solid rgba(16,93,58,.06);
+  text-align:center;
+}
+.tarjeta:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+.t-icon{
+  width:56px; height:56px; margin:0 auto 12px;
+  border-radius:16px; display:grid; place-items:center;
+  background:radial-gradient(120px 80px at 0% 0%, rgba(25,157,92,.22), rgba(21,127,74,.08));
+  color:var(--g1); box-shadow: inset 0 0 0 1px rgba(25,157,92,.15);
+}
+.t-icon i{ font-size:22px; }
+.tarjeta h3{ margin:6px 0 10px; font-size:20px; color:#1d3a2c; letter-spacing:.2px; }
+.tarjeta p{ margin:0 0 18px; color:var(--muted); font-size:14.5px; line-height:1.45; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:100%; padding:12px 14px;
+  background:linear-gradient(90deg, var(--g1), var(--g2));
+  color:#fff; border:none; border-radius:10px;
+  font-weight:800; letter-spacing:.2px; cursor:pointer; text-decoration:none;
+  transition:transform .15s ease, filter .2s ease, box-shadow .2s ease;
+  box-shadow:0 4px 10px rgba(21,127,74,.18);
+}
+.btn:hover{ transform:translateY(-2px); filter:brightness(1.02); }
+.btn:active{ transform:translateY(0); }
+.btn-danger{ background:linear-gradient(90deg, #d94848, #c03939); box-shadow:0 4px 10px rgba(201,62,62,.18); }
+
+/* ===== Responsive ===== */
+@media (max-width:1200px){
+  .grid-cards{ grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+}
+
+/* === Teléfono/Tablet: Sidebar off-canvas === */
+@media (max-width: 992px){
+  .topbar{ height: var(--topbar-h-mobile); padding:10px 12px; gap:.5rem; }
+  .btn-menu{ display:inline-flex; align-items:center; justify-content:center; width:42px; height:36px; }
+  .layout{ padding-top: var(--topbar-h-mobile); flex-direction:column; }
+
+  .sidebar{
+    position: fixed; left:0;
+    top: var(--topbar-h-mobile);
+    width: 84%; max-width: 300px;
+    height: calc(100dvh - var(--topbar-h-mobile));
+    transform: translateX(-100%);
+    opacity: 0;
+    transition: transform .28s ease, opacity .28s ease;
+    border-top-right-radius:14px;
+    border-bottom-right-radius:14px;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    z-index: 2500;
+  }
+  .sidebar.open{ transform: translateX(0); opacity:1; }
+
+  .scrim{
+    display:block;
+    position: fixed; inset:0;
+    background: rgba(0,0,0,.35);
+    opacity:0; pointer-events:none;
+    transition: opacity .25s ease;
+    z-index: 2400;
+  }
+  .scrim.show{ opacity:1; pointer-events:auto; }
+
+  .contenido{ padding:16px; }
+  .grid-cards{ grid-template-columns:1fr; gap:14px; }
+
+  .hora-actual{ max-width:58vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:13px; padding:4px 8px; }
+  .usuario{ font-size:12px; padding:5px 9px; }
+}
+
+@media (max-width: 420px){
+  .hora-actual{ max-width:66vw; font-size:12px; }
+  .usuario{ display:none; }
+}
+/* =========================
+   Animaciones personalizadas
+   ========================= */
+
+/* FadeIn desde abajo */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse ligero en hover */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* Slide suave para sidebar */
+@keyframes slideInSidebar {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ===== Aplicación ===== */
+
+/* ====== Animaciones ====== */
+
+/* Entrada lateral del título en la sidebar */
+@keyframes slideInBrand {
+  from { opacity:0; transform:translateX(-14px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* FadeIn desde abajo */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* Pulso sutil en el ícono de reloj */
+@keyframes tickPulse {
+  0%,100% { transform:translateY(0); opacity:1; }
+  50%     { transform:translateY(-1px); opacity:.85; }
+}
+
+/* FadeIn general */
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* ====== Aplicación ====== */
+
+/* Sidebar */
+.sidebar h2 {
+  text-align:center;
+  margin-bottom:30px;
+  opacity:0;
+  animation: slideInBrand .7s ease .15s forwards;
+}
+
+/* Reloj */
+.hora-actual .ico-reloj {
+  display:inline-flex;
+  animation: tickPulse 1.6s ease-in-out infinite;
+}
+
+/* Tarjetas (modulos) */
+.modulo {
+  opacity:0;
+  animation: fadeInUp .6s ease forwards;
+}
+.modulo:nth-child(1){ animation-delay:.1s; }
+.modulo:nth-child(2){ animation-delay:.25s; }
+.modulo:nth-child(3){ animation-delay:.4s; }
+
+/* Mensajes */
+.mensaje-error {
+  animation: fadeIn .4s ease forwards;
+}
+
+/* === Animación de entrada de módulos === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modulo {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.modulo:nth-child(1) { animation-delay: 0.1s; }
+.modulo:nth-child(2) { animation-delay: 0.3s; }
+.modulo:nth-child(3) { animation-delay: 0.5s; }
+.modulo:nth-child(4) { animation-delay: 0.7s; }
+.modulo:nth-child(5) { animation-delay: 0.9s; }
+.modulo:nth-child(6) { animation-delay: 1.1s; }
+
+/* === Animación de entrada para íconos dentro de cada módulo === */
+/* === Animación FadeInUp para las tarjetas === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tarjeta {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+/* Escalonado: entran una por una */
+.tarjeta:nth-child(1){ animation-delay: 0.1s; }
+.tarjeta:nth-child(2){ animation-delay: 0.3s; }
+.tarjeta:nth-child(3){ animation-delay: 0.5s; }
+.tarjeta:nth-child(4){ animation-delay: 0.7s; }
+.tarjeta:nth-child(5){ animation-delay: 0.9s; }
+.tarjeta:nth-child(6){ animation-delay: 1.1s; }
+
+/* Ícono dentro de la tarjeta */
+.t-icon {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Escalonado para íconos, después de su tarjeta */
+.tarjeta:nth-child(1) .t-icon { animation-delay: 0.2s; }
+.tarjeta:nth-child(2) .t-icon { animation-delay: 0.4s; }
+.tarjeta:nth-child(3) .t-icon { animation-delay: 0.6s; }
+.tarjeta:nth-child(4) .t-icon { animation-delay: 0.8s; }
+.tarjeta:nth-child(5) .t-icon { animation-delay: 1.0s; }
+.tarjeta:nth-child(6) .t-icon { animation-delay: 1.2s; }

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mantenimiento de Roles - Recicladora S.A.</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/Mantenimiento-Roles.css"/>
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="btn-menu" id="btnMenu"><i class="fa-solid fa-bars"></i></button>
+    <div class="topbar-title">Mantenimiento de Roles</div>
+    <div class="usuario">
+      <i class="fa-solid fa-user"></i>
+      <span>Admin</span>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="contenedor">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <h2><i class="fa-solid fa-id-badge"></i> Roles</h2>
+      <ul>
+        <li><a href="{{ url_for('reportes_usuarios') }}"><i class="fa-solid fa-table"></i> Reporte General</a></li>
+        <li><a href="{{ url_for('estadisticas_usuarios') }}"><i class="fa-solid fa-chart-column"></i> Estadísticas</a></li>
+         <li><a href="{{ url_for('mantenimiento_estados') }}"><i class="fa-solid fa-toggle-on"></i> Estados</a></li>
+        <li><a href="{{ url_for('mantenimiento_usuarios') }}"><i class="fa-solid fa-arrow-left"></i> Volver al Menú</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+      <h2 class="titulo-seccion"><i class="fa-solid fa-id-badge"></i> Roles de Usuario</h2>
+
+      <!-- Botón agregar -->
+      <button class="btn" id="btnNuevoRol"><i class="fa-solid fa-plus"></i>Agregar Roles</button>
+
+      <!-- Formulario oculto -->
+      <form id="formNuevoRol" class="form-rol" method="POST" action="{{ url_for('crear_rol') }}">
+        <input type="text" name="nombre_rol" placeholder="Nombre del rol..." required>
+        <button type="submit" class="btn"><i class="fa-solid fa-save"></i> Guardar</button>
+        <button type="button" class="btn btn-danger" id="btnCancelar"><i class="fa-solid fa-xmark"></i> Cancelar</button>
+      </form>
+
+      <!-- Tabla de roles -->
+      <section class="tabla-wrapper">
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre Rol</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in roles %}
+              <tr data-id="{{ r.id_rol }}">
+                <td>{{ r.id_rol }}</td>
+                <td class="nombre-rol">{{ r.nombre_rol }}</td>
+                <td>
+                  <button type="button" class="btn-accion editar"><i class="fa-solid fa-pen"></i></button>
+                  <form method="POST" action="{{ url_for('eliminar_rol', id_rol=r.id_rol) }}" style="display:inline;">
+                    <button type="submit" class="btn-accion borrar"><i class="fa-solid fa-trash"></i></button>
+                  </form>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="3" class="no-data">No hay roles registrados</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Toggle formulario nuevo rol
+    const btnNuevo = document.getElementById("btnNuevoRol");
+    const form = document.getElementById("formNuevoRol");
+    const btnCancelar = document.getElementById("btnCancelar");
+
+    btnNuevo.addEventListener("click", () => {
+      form.style.display = "flex";
+      btnNuevo.style.display = "none";
+    });
+
+    btnCancelar.addEventListener("click", () => {
+      form.style.display = "none";
+      btnNuevo.style.display = "inline-flex";
+    });
+
+    // Edición inline
+    document.querySelectorAll(".editar").forEach(btn => {
+      btn.addEventListener("click", function() {
+        const fila = this.closest("tr");
+        const idRol = fila.dataset.id;
+        const celdaNombre = fila.querySelector(".nombre-rol");
+        const valorActual = celdaNombre.textContent.trim();
+
+        // Reemplazar con formulario inline
+        celdaNombre.innerHTML = `
+          <form method="POST" action="/roles/editar/${idRol}" class="form-inline">
+            <input type="text" name="nombre_rol" value="${valorActual}" required>
+            <button type="submit" class="btn-accion guardar"><i class="fa-solid fa-save"></i></button>
+            <button type="button" class="btn-accion cancelar"><i class="fa-solid fa-xmark"></i></button>
+          </form>
+        `;
+
+        // Cancelar edición
+        celdaNombre.querySelector(".cancelar").addEventListener("click", () => {
+          celdaNombre.textContent = valorActual;
+        });
+      });
+    });
+  </script>
+
+  <script>
+  const btnMenu = document.getElementById("btnMenu");
+  const sidebar = document.getElementById("sidebar");
+
+  btnMenu.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+</script>
+
+</body>
+</html>

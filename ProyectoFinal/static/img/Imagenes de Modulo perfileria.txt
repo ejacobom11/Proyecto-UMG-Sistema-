@@ -1,0 +1,31 @@
+Link directo a cada ícono usado:
+📦 Productos / Inventario
+
+Ícono: fa-box-open
+
+URL: https://fontawesome.com/icons/box-open
+
+➕ Registrar Compra
+
+Ícono: fa-circle-plus
+
+URL: https://fontawesome.com/icons/circle-plus
+
+🔄 Registrar Venta
+
+Ícono: fa-right-left
+
+URL: https://fontawesome.com/icons/right-left
+
+🕒 Historial de Movimientos
+
+Ícono: fa-clock-rotate-left
+
+URL: https://fontawesome.com/icons/clock-rotate-left
+
+⚙️ Generador de Mantenimiento
+
+Ícono: fa-gears
+
+URL: https://fontawesome.com/icons/gears
+

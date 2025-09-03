@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Modificar Usuario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='modificar_usuario.css') }}">
+    <script>
+        function autoSubmit() {
+            document.getElementById("formUsuario").submit();
+        }
+    </script>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Modificar Usuario y Contraseña</h2>
+
+        {% if mensaje %}
+        <div class="mensaje">{{ mensaje }}</div>
+        {% endif %}
+
+        <form method="POST" id="formUsuario">
+            <label for="id_usuario">Selecciona el ID de Usuario:</label>
+            <select name="id_usuario" onchange="autoSubmit()" required>
+                <option value="">-- Seleccionar --</option>
+                {% for usuario in lista_usuarios %}
+                    <option value="{{ usuario.id_usuario }}"
+                        {% if datos_usuario and datos_usuario.id_usuario|string == usuario.id_usuario|string %}selected{% endif %}>
+                        ID {{ usuario.id_usuario }} - {{ usuario.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="nuevo_usuario">Nuevo Nombre de Usuario:</label>
+            <input type="text" name="nuevo_usuario" value="{{ datos_usuario.nombre if datos_usuario else '' }}">
+
+            <label for="nueva_contrasena">Nueva Contraseña:</label>
+            <input type="text" name="nueva_contrasena" value="{{ datos_usuario.contrasena if datos_usuario else '' }}">
+
+            <button type="submit">Guardar Cambios</button>
+        </form>
+
+        <!-- Botón de regresar -->
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="{{ url_for('mantenimiento_usuarios') }}">
+                <button type="button" style="background-color: #6c757d;">⬅️ Regresar</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

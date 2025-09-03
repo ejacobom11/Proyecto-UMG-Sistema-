@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transportes - Recicladora S.A</title>
+  <link rel="stylesheet" href="/static/Transportes_PaginaPrincipal.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="topbar">
+    <div>Recicladora S.A - Gestión de Transportes</div>
+    <div class="hora-actual">
+      <span>🕒</span>
+      <span id="hora"></span>
+    </div>
+    <div class="usuario">Admin</div>
+  </div>
+
+  <div class="contenedor">
+    <main class="contenido">
+      <section class="modulos">
+
+        <!-- 1. Vehículos / Flota -->
+        <div class="modulo">
+          <i class="fa-solid fa-truck fa-2x icono-modulo"></i>
+          <h3>Vehículos / Flota</h3>
+          <p>Registrar y administrar vehículos y maquinaria: placas, odómetro, estado y documentos.</p>
+          <button onclick="location.href='vehiculos.html'">Administrar</button>
+        </div>
+
+        <!-- 2. Registrar Mantenimiento -->
+        <div class="modulo">
+          <i class="fa-solid fa-screwdriver-wrench fa-2x icono-modulo"></i>
+          <h3>Registrar Mantenimiento</h3>
+          <p>Ingreso de mantenimientos correctivos y preventivos. Actualiza odómetro y costos.</p>
+          <button onclick="location.href='mantenimientos_registrar.html'">Registrar</button>
+        </div>
+
+        <!-- 3. Control de Combustible -->
+        <div class="modulo">
+          <i class="fa-solid fa-gas-pump fa-2x icono-modulo"></i>
+          <h3>Control de Combustible</h3>
+          <p>Registrar cargas: litros, costo, rendimiento (km/L), estación y comprobante.</p>
+          <button onclick="location.href='combustible.html'">Registrar</button>
+        </div>
+
+        <!-- 4. Rutas y Viajes -->
+        <div class="modulo">
+          <i class="fa-solid fa-route fa-2x icono-modulo"></i>
+          <h3>Rutas y Viajes</h3>
+          <p>Ruta de salida, ruta de llegada y kilómetros recorridos.</p>
+          <button onclick="location.href='viajes.html'">Gestionar</button>
+        </div>
+
+        <!-- 5. Contratistas / Transporte Externo -->
+        <div class="modulo">
+          <i class="fa-solid fa-handshake fa-2x icono-modulo"></i>
+          <h3>Contratistas / Externo</h3>
+          <p>Gestión de proveedores de transporte: tarifas, órdenes, recepción y pagos.</p>
+          <button onclick="location.href='contratistas.html'">Gestionar</button>
+        </div>
+
+        <!-- 6. Reportes -->
+        <div class="modulo">
+          <i class="fa-solid fa-chart-line fa-2x icono-modulo"></i>
+          <h3>Reportes</h3>
+          <p>Gastos por vehículo, consumo de combustible, costo por km y mantenimientos por periodo.</p>
+          <button onclick="location.href='reportes_transportes.html'">Ver Reportes</button>
+        </div>
+
+        <!-- 7. Regresar -->
+        <div class="modulo regresar">
+          <h3>⬅️ Regresar</h3>
+          <button onclick="history.back()">Volver al Menú</button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function actualizarHora() {
+      const ahora = new Date();
+      const horaFormateada = ahora.toLocaleTimeString('es-GT', {
+        hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      document.getElementById('hora').textContent = horaFormateada;
+    }
+    actualizarHora();
+    setInterval(actualizarHora, 1000);
+  </script>
+</body>
+</html>

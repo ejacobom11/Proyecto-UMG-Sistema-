@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mantenimiento de Usuarios</title>
+  <link rel="stylesheet" href="/static/mantenimiento_usuarios.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Barra superior fija -->
+  <div class="topbar">
+    <button class="btn-menu" id="btnMenu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <div class="topbar-title">Mantenimiento de Usuarios</div>
+    <div class="hora-actual">
+      <i class="fa-regular fa-clock"></i>
+      <span id="hora"></span>
+    </div>
+    <div class="usuario"><i class="fa-solid fa-user"></i> {{ session['usuario'] }}</div>
+  </div>
+
+  <!-- Layout con barra lateral -->
+  <main class="layout">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-users"></i>
+        <span>Usuarios</span>
+      </div>
+      <nav>
+        <ul>
+          <li>
+            <a href="{{ url_for('formulario_registro_usuario') }}">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Agregar Usuario</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('mostrar_usuarios') }}">
+              <i class="fa-solid fa-users-gear"></i>
+              <span>Mostrar Usuarios</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('cambiar_datos_usuario') }}">
+              <i class="fa-solid fa-user-gear"></i>
+              <span>Modificar Usuario</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('desactivar_usuarios') }}">
+              <i class="fa-solid fa-user-xmark"></i>
+              <span>Desactivar Usuario</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('modificar_rol') }}">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Modificar Rol</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('reportes_usuarios') }}">
+              <i class="fa-solid fa-chart-column"></i>
+              <span>Reportes y Estadísticas</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('menu_principal') }}">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Volver al Menú</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Fondo oscurecido para el off-canvas en móvil -->
+    <div class="scrim" id="scrim"></div>
+
+    <!-- CONTENIDO -->
+    <section class="contenido">
+      <div class="grid-cards">
+        <!-- Agregar Usuario -->
+        <article class="tarjeta">
+          <div class="t-icon">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <h3>Agregar Usuario</h3>
+          <p>Registrar un nuevo usuario en el sistema.</p>
+          <a class="btn" href="{{ url_for('formulario_registro_usuario') }}">Agregar</a>
+        </article>
+
+        <!-- Mostrar Usuarios -->
+        <article class="tarjeta">
+          <div class="t-icon">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <h3>Mostrar Usuarios</h3>
+          <p>Ver la lista completa de usuarios registrados en el sistema.</p>
+          <a class="btn" href="{{ url_for('mostrar_usuarios') }}">Mostrar</a>
+        </article>
+
+        <!-- Modificar Usuario -->
+        <article class="tarjeta">
+          <div class="t-icon">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+          <h3>Modificar Usuario</h3>
+          <p>Cambiar nombre y contraseña de un usuario.</p>
+          <a class="btn" href="{{ url_for('cambiar_datos_usuario') }}">Modificar</a>
+        </article>
+
+        <!-- Desactivar Usuario -->
+        <article class="tarjeta">
+          <div class="t-icon">
+            <i class="fa-solid fa-user-xmark"></i>
+          </div>
+          <h3>Desactivar Usuario</h3>
+          <p>Desactivar permanentemente un usuario del sistema.</p>
+          <a class="btn btn-danger" href="{{ url_for('desactivar_usuarios') }}">Eliminar</a>
+        </article>
+
+        <!-- Modificar Rol -->
+        <article class="tarjeta">
+          <div class="t-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3>Modificar Rol</h3>
+          <p>Asignar un nuevo rol a usuarios existentes.</p>
+          <a class="btn" href="{{ url_for('modificar_rol') }}">Modificar</a>
+        </article>
+
+      
+       <!-- Reportes y Estadísticas -->
+<article class="tarjeta">
+  <div class="t-icon">
+    <i class="fa-solid fa-chart-column"></i>
+  </div>
+  <h3>Reportes y Estadísticas</h3>
+  <p>Visualiza reportes y estadísticas del sistema de usuarios.</p>
+  <a class="btn" href="{{ url_for('reportes_usuarios') }}">Ver Reportes</a>
+</article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Hora + Sidebar Toggle -->
+  <script>
+    function actualizarHora() {
+      const ahora = new Date();
+      document.getElementById("hora").textContent = ahora.toLocaleTimeString('es-ES', {
+        hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+      });
+    }
+    actualizarHora();
+    setInterval(actualizarHora, 1000);
+
+    const btn = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    const scrim = document.getElementById('scrim');
+
+    function toggleMenu() {
+      const open = sidebar.classList.toggle('open');
+      document.body.classList.toggle('no-scroll', open);
+      scrim.classList.toggle('show', open);
+      btn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn?.addEventListener('click', toggleMenu);
+    scrim?.addEventListener('click', toggleMenu);
+    sidebar?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) toggleMenu();
+    }));
+  </script>
+</body>
+</html>

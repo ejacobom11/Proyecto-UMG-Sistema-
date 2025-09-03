@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desactivar Usuario - Recicladora S.A</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='desactivar_usuarios.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="contenedor">
+    <h1><i class="fa-solid fa-user-xmark"></i> Desactivar Usuario</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Rol</th>
+          <th>Estado Actual</th>
+          <th>Cambiar Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in usuarios %}
+        <tr>
+          <td>{{ u[0] }}</td>
+          <td>{{ u[1] }}</td>
+          <td>{{ u[2] }}</td>
+          <td>{{ u[3] }}</td>
+          <td>
+            <form action="{{ url_for('cambiar_estado_usuario') }}" method="POST">
+              <input type="hidden" name="id_usuario" value="{{ u[0] }}">
+              <select name="nuevo_estado" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="1" {% if u[3] == 'Activo' %}disabled{% endif %}>Activo</option>
+                <option value="2" {% if u[3] == 'Inactivo' %}disabled{% endif %}>Inactivo</option>
+              </select>
+              <button type="submit"><i class="fa-solid fa-arrows-rotate"></i> Cambiar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="volver">
+     <a href="{{ url_for('mantenimiento_usuarios') }}">
+        <i class="fa-solid fa-arrow-left"></i> VOLVER AL MENÚ
+      </a>
+    </div>
+  </div>
+</body>
+</html>

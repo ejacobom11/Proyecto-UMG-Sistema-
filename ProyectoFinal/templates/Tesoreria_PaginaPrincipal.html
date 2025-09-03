@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tesorería - Recicladora S.A</title>
+  <link rel="stylesheet" href="/static/Tesoreria_PaginaPrincipal.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="topbar">
+    <div>Recicladora S.A - Gestión de Tesorería</div>
+    <div class="hora-actual">
+      <span>🕒</span>
+      <span id="hora"></span>
+    </div>
+    <div class="usuario">Admin</div>
+  </div>
+
+  <div class="contenedor">
+    <main class="contenido">
+      <section class="modulos">
+        <!-- 1. Ingresos por Ventas -->
+        <div class="modulo">
+          <i class="fa-solid fa-cash-register fa-2x icono-modulo"></i>
+          <h3>Ingresos por Ventas</h3>
+          <p>Registro de cobros, facturas/recibos y conciliación por fecha.</p>
+          <button onclick="location.href='ingresos.html'">Registrar</button>
+        </div>
+
+        <!-- 2. Pagos a Proveedores -->
+        <div class="modulo">
+          <i class="fa-solid fa-file-invoice-dollar fa-2x icono-modulo"></i>
+          <h3>Pagos a Proveedores</h3>
+          <p>Cuentas por pagar, órdenes y comprobantes de egreso.</p>
+          <button onclick="location.href='pagos_proveedores.html'">Gestionar</button>
+        </div>
+
+        <!-- 3. Mano de Obra y Sueldos -->
+        <div class="modulo">
+          <i class="fa-solid fa-people-group fa-2x icono-modulo"></i>
+          <h3>Mano de Obra y Sueldos</h3>
+          <p>Planillas, bonificaciones, anticipos y horas extra.</p>
+          <button onclick="location.href='planillas.html'">Administrar</button>
+        </div>
+<!-- 4. Cajas y Bancos -->
+<div class="modulo">
+  <i class="fa-solid fa-university fa-2x icono-modulo"></i>
+  <h3>Cajas y Bancos</h3>
+  <p>Gestión de caja chica, cuentas bancarias y movimientos financieros.</p>
+  <button onclick="location.href='cajas_bancos.html'">Registrar</button>
+</div>
+
+
+
+        <!-- 5. Egresos Generales -->
+        <div class="modulo">
+          <i class="fa-solid fa-arrow-right-from-bracket fa-2x icono-modulo"></i>
+          <h3>Egresos Generales</h3>
+          <p>Pagos varios: papelería, alquileres, viáticos y otros.</p>
+          <button onclick="location.href='egresos.html'">Registrar</button>
+        </div>
+
+        <!-- 6. Reportes -->
+        <div class="modulo">
+          <i class="fa-solid fa-chart-line fa-2x icono-modulo"></i>
+          <h3>Reportes</h3>
+          <p>Ingresos vs egresos, flujo de caja y reportes por período.</p>
+          <button onclick="location.href='reportes_tesoreria.html'">Ver Reportes</button>
+        </div>
+
+        <!-- 7. Regresar -->
+        <div class="modulo regresar">
+          <h3><i class="fa-solid fa-arrow-left"></i> Regresar</h3>
+          <button onclick="history.back()">Volver al Menú</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function actualizarHora() {
+      const ahora = new Date();
+      const hora = ahora.toLocaleTimeString('es-GT', {hour:'numeric', minute:'2-digit', second:'2-digit', hour12:true});
+      document.getElementById('hora').textContent = hora;
+    }
+    actualizarHora(); setInterval(actualizarHora, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulario de Inicio de Sesión - La Recicladora S.A.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Login.css') }}">
+</head>
+<body>
+  <div class="contenedor-login">
+    <div class="panel-izquierdo">
+      <div class="logo-empresa">La Recicladora S.A.</div>
+      <h1>Bienvenido a La Recicladora</h1>
+      <p>
+        Empresa dedicada a la captación de desechos metálicos ferrosos y no ferrosos para
+        venta local y al extranjero. También es distribuidora de productos de acero en forma
+        para la construcción.
+      </p>
+    </div>
+
+    <div class="panel-derecho">
+      <h2>Iniciar sesión</h2>
+      <p class="subtitulo">¡Bienvenido! Inicia sesión.</p>
+
+      {% if mensaje %}
+        <div class="mensaje-flash {{ 'exito' if exito else 'error' }}">
+          {{ mensaje }}
+        </div>
+      {% endif %}
+
+      <form method="POST" action="/login">
+        <label for="usuario">Nombre de usuario</label>
+        <input type="text" id="usuario" name="usuario" placeholder="Introduce tu usuario" required />
+
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" name="contrasena" placeholder="Introduce tu contraseña" required />
+
+        <button type="submit">INICIAR SESIÓN</button>
+      </form>
+
+      <div class="enlaces-pie">
+        <span class="contrasena-olvidada">
+          <a href="mailto:administracion@larecicladora.com?subject=Recuperar%20contraseña&body=Hola,%20necesito%20ayuda%20para%20recuperar%20mi%20contraseña.">
+            ¿Olvidaste tu contraseña?
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

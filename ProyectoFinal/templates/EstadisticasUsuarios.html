@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estadísticas de Usuarios - Recicladora S.A.</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/Estadisticas-Usuarios.css"/>
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="btn-menu" id="btnMenu"><i class="fa-solid fa-bars"></i></button>
+    <div class="topbar-title">Estadísticas de Usuarios</div>
+    <div class="usuario">
+      <i class="fa-solid fa-user"></i>
+      <span>Admin</span>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="contenedor">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <h2><i class="fa-solid fa-chart-pie"></i> Estadísticas</h2>
+      <ul>
+      
+        <li><a href="{{ url_for('reportes_usuarios') }}"><i class="fa-solid fa-table"></i> Reporte General</a></li>
+       <li><a href="{{ url_for('mantenimiento_roles') }}"><i class="fa-solid fa-id-badge"></i> Roles</a></li>
+      <li><a href="{{ url_for('mantenimiento_estados') }}"><i class="fa-solid fa-toggle-on"></i> Estados</a></li>
+      <li><a href="{{ url_for('mantenimiento_usuarios') }}"><i class="fa-solid fa-arrow-left"></i> Volver al Menú</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+      <h2 class="titulo-seccion"><i class="fa-solid fa-chart-line"></i> Visualización de Datos</h2>
+
+      <!-- Tarjetas rápidas -->
+      <div class="grid-cards">
+        <div class="tarjeta">
+          <div class="t-icon"><i class="fa-solid fa-users"></i></div>
+          <h3>Total Usuarios</h3>
+          <p id="totalUsuarios">0</p>
+        </div>
+        <div class="tarjeta">
+          <div class="t-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <h3>Activos</h3>
+          <p id="usuariosActivos">0</p>
+        </div>
+        <div class="tarjeta">
+          <div class="t-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+          <h3>Inactivos</h3>
+          <p id="usuariosInactivos">0</p>
+        </div>
+      </div>
+
+      <!-- Gráficas -->
+      <section class="graficas">
+        <div class="grafica-card">
+          <h3><i class="fa-solid fa-user-tag"></i> Usuarios por Rol</h3>
+          <canvas id="usuariosRol"></canvas>
+        </div>
+        <div class="grafica-card">
+          <h3><i class="fa-solid fa-toggle-on"></i> Usuarios por Estado</h3>
+          <canvas id="usuariosEstado"></canvas>
+        </div>
+        <div class="grafica-card">
+          <h3><i class="fa-solid fa-chart-bar"></i> Sesiones Totales</h3>
+          <canvas id="sesionesUsuarios"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS de menú y gráficas -->
+  <script>
+    // Menú responsive
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    btnMenu.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    // === Llamada al API ===
+    fetch("{{ url_for('api_estadisticas_usuarios') }}")
+      .then(res => res.json())
+      .then(dataUsuarios => {
+        // Tarjetas
+        document.getElementById("totalUsuarios").textContent = dataUsuarios.total;
+        document.getElementById("usuariosActivos").textContent = dataUsuarios.activos;
+        document.getElementById("usuariosInactivos").textContent = dataUsuarios.inactivos;
+
+        // Gráfico Usuarios por Rol
+        new Chart(document.getElementById("usuariosRol"), {
+          type: 'bar',
+          data: {
+            labels: Object.keys(dataUsuarios.roles),
+            datasets: [{
+              label: 'Usuarios',
+              data: Object.values(dataUsuarios.roles),
+              backgroundColor: ['#157f4a','#199d5c','#0f5a35','#22c55e']
+            }]
+          }
+        });
+
+        // Gráfico Usuarios por Estado
+        new Chart(document.getElementById("usuariosEstado"), {
+          type: 'doughnut',
+          data: {
+            labels: ['Activos','Inactivos'],
+            datasets: [{
+              data: [dataUsuarios.activos, dataUsuarios.inactivos],
+              backgroundColor: ['#199d5c','#d94848']
+            }]
+          }
+        });
+
+        // Gráfico Sesiones Totales
+        new Chart(document.getElementById("sesionesUsuarios"), {
+          type: 'line',
+          data: {
+            labels: Object.keys(dataUsuarios.sesiones),
+            datasets: [{
+              label: 'Sesiones',
+              data: Object.values(dataUsuarios.sesiones),
+              fill: false,
+              borderColor: '#157f4a',
+              tension: 0.2
+            }]
+          }
+        });
+      })
+      .catch(err => console.error("Error cargando datos:", err));
+  </script>
+</body>
+</html>

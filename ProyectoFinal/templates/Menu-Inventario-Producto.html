@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inicio - Recicladora S.A.</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/Menu-Inventario-Producto.css" />
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <div class="contenedor">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-boxes-stacked"></i>
+        <span>Inventarios - Perfilería</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href=""><i class="fa-solid fa-box"></i><span>Productos</span></a></li>
+          <li><a href=""><i class="fa-solid fa-warehouse"></i><span>Inventario</span></a></li>
+          <li><a href="compras.html"><i class="fa-solid fa-circle-plus"></i><span>Registrar Compra</span></a></li>
+          <li><a href="ventas.html"><i class="fa-solid fa-right-left"></i><span>Registrar Venta</span></a></li>
+          <li><a href="movimientos.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Movimientos</span></a></li>
+          <li><a href="mantenimiento.html"><i class="fa-solid fa-gears"></i><span>Generador de Mantenimiento</span></a></li>
+          <li><a href="reportes.html"><i class="fa-solid fa-chart-line"></i><span>Reportes</span></a></li>
+          <li><a href="{{ url_for('inventarios_perfileria') }}"><i class="fa-solid fa-arrow-left"></i><span>Volver al Menú</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <div class="contenido">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <button class="btn-menu" id="btnMenu" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div>Gestión de Materiales</div>
+
+        <div class="hora-actual">
+          <span class="ico-reloj">🕒</span>
+          <span id="hora">00:00:00</span>
+        </div>
+
+        <div class="usuario" title="Admin conectado">
+          <i class="fa-solid fa-user"></i>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <!-- MÓDULOS -->
+      <main>
+        <section class="modulos">
+
+ <article class="modulo fade-in" style="animation-delay: 0.1s;">
+  <i class="fa-solid fa-box fa-2x" style="color:#157f4a"></i>
+  <h3>Productos</h3>
+  <p>Alta, edición y eliminación de materiales. Define tipo, medida, grosor y precios.</p>
+  <button onclick="location.href='/productos'">Administrar</button>
+
+</article>
+
+
+
+          <!-- Módulo 2 -->
+          <article class="modulo fade-in" style="animation-delay: 0.3s;">
+            <i class="fa-solid fa-warehouse fa-2x" style="color:#157f4a"></i>
+            <h3>Inventario</h3>
+            <p>Consulta existencias en libras, stock mínimo y valorización por material.</p>
+            <button onclick="location.href='inventario.html'">Ver Inventario</button>
+          </article>
+
+          <!-- Aquí puedes agregar más módulos con fade-in -->
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Hora en vivo
+    function actualizarHora() {
+      const ahora = new Date();
+      const horaFormateada = ahora.toLocaleTimeString('es-ES', {
+        hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      document.getElementById('hora').textContent = horaFormateada;
+    }
+    actualizarHora();
+    setInterval(actualizarHora, 1000);
+
+    // Menú responsive
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    btnMenu.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      document.body.classList.toggle('no-scroll');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        sidebar.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (sidebar.classList.contains('open') &&
+          !sidebar.contains(e.target) &&
+          !btnMenu.contains(e.target)) {
+        sidebar.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      }
+    });
+  </script>
+</body>
+</html>

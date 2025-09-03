@@ -1,0 +1,117 @@
+:root {
+  --verde: #157f4a;
+  --verde-claro: #199d5c;
+  --verde-hover: #12653c;
+  --blanco: #ffffff;
+  --gris-fondo: #eaeaea;
+  --gris-borde: #e0e0e0;
+  --gris-texto: #444444;
+  --sombra-suave: rgba(0,0,0,0.06);
+  --sombra-media: rgba(0,0,0,0.1);
+  --sombra-fuerte: rgba(0,0,0,0.12);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--gris-fondo);
+}
+
+/* Topbar */
+.topbar {
+  background: linear-gradient(to right, var(--verde), var(--verde-claro));
+  color: var(--blanco);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 2px 6px var(--sombra-media);
+}
+
+.usuario {
+  background-color: var(--blanco);
+  color: var(--verde);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 0 4px var(--sombra-media);
+}
+
+.hora-actual {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  background-color: rgba(255,255,255,0.15);
+  padding: 6px 12px;
+  border-radius: 10px;
+  box-shadow: 0 0 4px var(--sombra-media);
+}
+
+/* Contenido */
+.contenedor { display:flex; justify-content:center; align-items:start; padding:40px; }
+.contenido { width:100%; max-width:1200px; }
+
+/* Grid */
+.modulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Card */
+.modulo {
+  background-color: var(--blanco);
+  border-radius: 20px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px var(--sombra-suave);
+  transition: transform .3s ease, box-shadow .3s ease;
+  border: 1px solid var(--gris-borde);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.modulo:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 14px 36px var(--sombra-fuerte); }
+.modulo h3 { color: var(--verde); font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+.modulo p  { font-size: 14.5px; color: var(--gris-texto); margin-bottom: 20px; line-height: 1.4; }
+
+/* Botón */
+.modulo button{
+  background: linear-gradient(to right, var(--verde), var(--verde-claro));
+  color: var(--blanco);
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .3s ease;
+  font-weight: 500;
+  width: 100%;
+  max-width: 150px;
+  margin: 0 auto;
+}
+.modulo button:hover { background-color: var(--verde-hover); transform: scale(1.05); }
+
+/* Icono */
+.icono-modulo { color: var(--verde); margin-bottom: 12px; }
+
+/* Regresar centrado y compacto */
+.modulo.regresar{
+  grid-column: 1 / -1;
+  max-width: 220px;
+  min-height: auto;
+  margin: 20px auto 0 auto;
+  padding: 20px 15px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.modulo.regresar h3{
+  font-size: 16px; font-weight: 600; margin: 0;
+  display: flex; align-items: center; gap: 6px; color: var(--verde);
+}
+.modulo.regresar button{ padding: 10px 16px; font-size: 14px; max-width: 160px; }

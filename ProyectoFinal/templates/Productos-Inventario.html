@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos / Inventario - Recicladora S.A.</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/Productos-Inventario.css" />
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="btn-menu" id="btnMenu"><i class="fa-solid fa-bars"></i></button>
+    <div class="topbar-title">Gestión de Productos</div>
+    <div class="usuario">
+      <i class="fa-solid fa-user"></i>
+      <span>Admin</span>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="contenedor">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <h2><i class="fa-solid fa-boxes-stacked"></i> Inventarios</h2>
+      <ul>
+        <li><a href=""><i class="fa-solid fa-warehouse"></i><span>Inventario</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-circle-plus"></i> Registrar Compra</a></li>
+        <li><a href="#"><i class="fa-solid fa-right-left"></i> Registrar Venta</a></li>
+        <li><a href="#"><i class="fa-solid fa-clock-rotate-left"></i> Movimientos</a></li>
+        <li><a href="#"><i class="fa-solid fa-gears"></i> Generador de Mantenimiento</a></li>
+        <li><a href="#"><i class="fa-solid fa-chart-line"></i> Reportes</a></li>
+        <li><a href="{{ url_for('menu_principal') }}"><i class="fa-solid fa-arrow-left"></i> Volver al Menú</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+
+      <!-- Filtros -->
+      <section class="filtros-wrapper">
+        <h2><i class="fa-solid fa-filter"></i> Filtros</h2>
+        <form method="get" class="filtros-form">
+          <input type="text" name="q" placeholder="Buscar por código o material..."
+                 value="{{ request.args.get('q','') }}">
+
+          <!-- Estado -->
+          <select name="estado">
+            <option value="">-- Estado --</option>
+            {% for est in estados %}
+              <option value="{{ est['nombre_estado'] }}"
+                {% if request.args.get('estado') == est['nombre_estado'] %}selected{% endif %}>
+                {{ est['nombre_estado'] }}
+              </option>
+            {% endfor %}
+          </select>
+
+          <!-- Unidad de Peso -->
+          <select name="peso">
+            <option value="">-- Peso --</option>
+            {% for ps in pesos %}
+              <option value="{{ ps['nombre_peso'] }}"
+                {% if request.args.get('peso') == ps['nombre_peso'] %}selected{% endif %}>
+                {{ ps['nombre_peso'] }}
+              </option>
+            {% endfor %}
+          </select>
+
+          <button type="submit" class="btn"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+          <a href="{{ url_for('productos') }}" class="btn btn-danger"><i class="fa-solid fa-eraser"></i> Limpiar</a>
+        </form>
+      </section>
+
+      <!-- Tabla -->
+      <section class="tabla-wrapper">
+        <div class="tabla-header">
+          <h2><i class="fa-solid fa-box"></i> Productos</h2>
+          <a class="btn" href="{{ url_for('registro_productos') }}">
+            <i class="fa-solid fa-plus"></i> Agregar Producto
+          </a>
+        </div>
+
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Material</th>
+                <th>Tipo</th>
+                <th>Textura</th>
+                <th>Medida</th>
+                <th>Grosor</th>
+                <th>Estado</th>
+                <th>Peso</th>
+                <th>Precio (Q)</th>
+                <th>Opciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in productos %}
+              <tr class="fade-row">
+                <td>{{ p["id_producto"] }}</td>
+                <td class="mono">{{ p["codigo"] }}</td>
+                <td class="truncate" title="{{ p['nombre_material'] }}">{{ p["nombre_material"] }}</td>
+                <td>{{ p["tipo"] }}</td>
+                <td>{{ p["textura"] }}</td>
+                <td>{{ p["medida"] }}</td>
+                <td>{{ p["calibre_grosor"] }}</td>
+                <td>{{ p["EstadoProducto"] }}</td>
+                <td>{{ p["UnidadPeso"] }}</td>
+                <td>Q {{ '%.2f'|format(p["precio_venta_unitario"]) }}</td>
+                <td class="acciones">
+                  <!-- Editar -->
+                  <a class="btn-accion btn-editar" title="Editar"
+                     href="{{ url_for('editar_producto', id_producto=p['id_producto']) }}">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </a>
+                  <!-- Eliminar -->
+                 <a class="btn-accion btn-borrar" title="Eliminar"
+   href="{{ url_for('eliminar_producto', id_producto=p['id_producto']) }}"
+   onclick="return confirm('¿Seguro que deseas eliminar este producto?');">
+   <i class="fa-solid fa-trash-can"></i>
+</a>
+
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="11" class="no-data">No hay productos</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scrim para móvil -->
+  <div class="scrim" id="scrim"></div>
+
+  <!-- JS -->
+  <script>
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    const scrim = document.getElementById('scrim');
+    btnMenu.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      scrim.classList.toggle('show');
+    });
+    scrim.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      scrim.classList.remove('show');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro de Usuarios - Recicladora S.A</title>
+  <link rel="stylesheet" href="/static/registro_usuarios.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="contenedor">
+    <h1><i class="fa-solid fa-user-plus"></i> Registro de Usuarios</h1>
+
+    <form action="/guardar_usuario" method="post" class="formulario">
+      <label for="nombre"><i class="fa-solid fa-user"></i> Nombre de usuario</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="contrasena"><i class="fa-solid fa-lock"></i> Contraseña</label>
+      <input type="password" id="contrasena" name="contrasena" required>
+
+      <label for="id_rol"><i class="fa-solid fa-users-gear"></i> Rol</label>
+      <select id="id_rol" name="id_rol" required>
+        <option value="">Seleccione un rol</option>
+        <option value="1">Administrador</option>
+        <option value="8">Asistente_perfileria</option>
+        <option value="3">Asistente_Tesorería</option>
+        <option value="4">Jefe_Perfileria</option>
+        <option value="2">Jefe_Tesorería</option>
+        <option value="6">Jefe_Transporte</option>
+        <option value="7">Secretaria</option>
+      </select>
+
+      <label for="id_estado"><i class="fa-solid fa-toggle-on"></i> Estado</label>
+      <select id="id_estado" name="id_estado" required>
+        <option value="">Seleccione estado</option>
+        <option value="1">Activo</option>
+        <option value="2">Inactivo</option>
+      </select>
+
+      <button type="submit"><i class="fa-solid fa-save"></i> Registrar Usuario</button>
+    </form>
+
+    {% if mensaje %}
+      <div class="mensaje-exito">
+        <i class="fa-solid fa-check-circle"></i> {{ mensaje }}
+      </div>
+    {% endif %}
+
+    <div class="volver">
+      <a href="{{ url_for('mantenimiento_usuarios') }}">
+        <i class="fa-solid fa-arrow-left"></i> Volver al Mantenimiento
+      </a>
+    </div>
+  </div>
+</body>
+</html>

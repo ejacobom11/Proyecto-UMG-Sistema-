@@ -1,0 +1,4 @@
+Notas de Terminar. 
+Verifiacion de roles si están buenos.
+Verificacaion si están bien desarrollados los modulos.
+Desarrollar modulos individuales.
